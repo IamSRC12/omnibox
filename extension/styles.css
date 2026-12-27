@@ -1,0 +1,44 @@
+.omnibox-dl-fab {
+  position: fixed;
+  right: 22px;
+  bottom: 24px;
+  z-index: 2147483640;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-radius: 9999px;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  background: linear-gradient(135deg, #10b981, #059669);
+  color: #052e16;
+  font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 0 24px rgba(16, 185, 129, 0.45), 0 10px 24px rgba(0, 0, 0, 0.35);
+  transition: transform 140ms ease, filter 140ms ease, opacity 140ms ease;
+  opacity: 0.94;
+}
+
+.omnibox-dl-fab:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.06);
+  opacity: 1;
+}
+
+.omnibox-dl-fab.is-success {
+  background: linear-gradient(135deg, #34d399, #10b981);
+}
+
+.omnibox-dl-fab.is-error {
+  background: linear-gradient(135deg, #f43f5e, #e11d48);
+  color: #ffffff;
+  box-shadow: 0 0 24px rgba(244, 63, 94, 0.45), 0 10px 24px rgba(0, 0, 0, 0.35);
+}
+
+.omnibox-dl-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

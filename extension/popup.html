@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>OmniBox Companion</title>
+    <style>
+      :root {
+        --bg: #0f1117;
+        --surface: #161923;
+        --elevated: #1e2230;
+        --border: #262b3d;
+        --primary: #6366f1;
+        --accent: #10b981;
+        --danger: #f43f5e;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        width: 320px;
+        margin: 0;
+        padding: 14px;
+        background: var(--bg);
+        color: var(--text);
+        font-family: 'Inter', 'Segoe UI', system-ui, sans-serif;
+        font-size: 12.5px;
+      }
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 12px;
+      }
+      .brand {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-weight: 700;
+        font-size: 14px;
+      }
+      .logo {
+        width: 24px;
+        height: 24px;
+        border-radius: 7px;
+        background: linear-gradient(135deg, var(--primary), var(--accent));
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #fff;
+        font-size: 12px;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 3px 8px;
+        border-radius: 9999px;
+        font-size: 10.5px;
+        font-weight: 600;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--muted);
+      }
+      .pill.online {
+        color: var(--accent);
+        border-color: rgba(16, 185, 129, 0.45);
+        background: rgba(16, 185, 129, 0.14);
+      }
+      .pill.offline {
+        color: var(--danger);
+        border-color: rgba(244, 63, 94, 0.45);
+        background: rgba(244, 63, 94, 0.12);
+      }
+      .dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 9999px;
+        background: currentColor;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 10px;
+        margin-bottom: 10px;
+      }
+      .label {
+        font-size: 10.5px;
+        color: var(--muted);
+        margin-bottom: 4px;
+      }
+      .url-box {
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: 11px;
+        color: var(--text);
+        word-break: break-all;
+        max-height: 44px;
+        overflow: hidden;
+      }
+      select,
+      input[type='password'],
+      input[type='text'] {
+        width: 100%;
+        margin-top: 4px;
+        padding: 7px 9px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        color: var(--text);
+        font-size: 12px;
+        outline: none;
+      }
+      input[type='password'] {
+        font-family: ui-monospace, SFMono-Regular, Consolas, monospace;
+        font-size: 11px;
+      }
+      .token-hint {
+        margin-top: 4px;
+        font-size: 10px;
+        color: #64748b;
+      }
+      button#send-btn {
+        width: 100%;
+        padding: 10px 12px;
+        border: none;
+        border-radius: 8px;
+        background: var(--accent);
+        color: #052e16;
+        font-size: 13px;
+        font-weight: 700;
+        cursor: pointer;
+        transition: filter 120ms ease;
+      }
+      button#send-btn:hover:not(:disabled) {
+        filter: brightness(1.08);
+      }
+      button#send-btn:disabled {
+        opacity: 0.55;
+        cursor: not-allowed;
+      }
+      .feedback {
+        margin-top: 8px;
+        font-size: 11px;
+        text-align: center;
+        color: var(--muted);
+        min-height: 16px;
+      }
+      .feedback.ok {
+        color: var(--accent);
+      }
+      .feedback.err {
+        color: var(--danger);
+      }
+      .foot {
+        margin-top: 8px;
+        font-size: 10px;
+        text-align: center;
+        color: #64748b;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <div class="brand">
+        <div class="logo">O</div>
+        <span>OmniBox</span>
+      </div>
+      <span id="status-pill" class="pill"><span class="dot"></span>Checking...</span>
+    </div>
+
+    <div class="card">
+      <div class="label">Current Tab</div>
+      <div id="tab-url" class="url-box">Reading active tab...</div>
+    </div>
+
+    <div class="card">
+      <div class="label">Preferred Quality</div>
+      <select id="quality-select">
+        <option value="best-4320p">8K / Best Available (MP4)</option>
+        <option value="best-2160p" selected>4K UHD (MP4)</option>
+        <option value="best-1440p">1440p QHD (MP4)</option>
+        <option value="best-1080p">1080p Full HD (MP4)</option>
+        <option value="best-720p">720p HD (MP4)</option>
+        <option value="mp3-320">Audio Only — MP3 320k</option>
+        <option value="flac">Audio Only — FLAC Lossless</option>
+        <option value="m4a">Audio Only — M4A 256k</option>
+        <option value="srt">Subtitles Only — SRT</option>
+      </select>
+    </div>
+
+    <div class="card">
+      <div class="label">Bridge Auth Token (X-OmniBox-Token)</div>
+      <input
+        id="token-input"
+        type="password"
+        placeholder="Paste token from OmniBox Settings"
+        autocomplete="off"
+        spellcheck="false"
+      />
+      <div id="token-status" class="token-hint">Saved locally in chrome.storage.local</div>
+    </div>
+
+    <button id="send-btn" type="button">Send to OmniBox</button>
+    <div id="feedback" class="feedback"></div>
+    <div class="foot">100% local bridge · http://127.0.0.1:48291</div>
+
+    <script src="popup.js"></script>
+  </body>
+</html>

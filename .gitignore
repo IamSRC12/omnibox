@@ -1,0 +1,34 @@
+# Dependencies
+node_modules/
+
+# Build & Electron packager outputs
+dist/
+release/
+out/
+build/
+*.exe
+*.msi
+*.dmg
+*.AppImage
+*.deb
+*.rpm
+*.snap
+*.blockmap
+latest*.yml
+
+# Local env & secrets
+.env
+.env.*
+!.env.example
+
+# Logs, caches & local scratch
+*.log
+*.tsbuildinfo
+typecheck-output.txt
+code.txt
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/
