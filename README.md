@@ -1,6 +1,12 @@
 # OmniBox
 
+[![CI](https://github.com/IamSRC12/omnibox/actions/workflows/ci.yml/badge.svg)](https://github.com/IamSRC12/omnibox/actions/workflows/ci.yml)
+[![Latest Release](https://img.shields.io/github/v/release/IamSRC12/omnibox?style=flat-square)](https://github.com/IamSRC12/omnibox/releases/latest)
+[![License](https://img.shields.io/github/license/IamSRC12/omnibox?style=flat-square)](LICENSE)
+
 A 100% offline-first, cross-platform desktop toolkit & media downloader built with **Electron**, **React 18**, **TypeScript**, **Tailwind CSS**, **Sharp**, **FFmpeg**, **pdf-lib**, **7-Zip**, and **yt-dlp**.
+
+- **[Download Latest Release (`v1.4.0`)](https://github.com/IamSRC12/omnibox/releases/latest)** · [Changelog](CHANGELOG.md) · [MIT License](LICENSE)
 
 ## UI Design Previews
 
