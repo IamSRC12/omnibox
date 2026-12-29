@@ -4,13 +4,13 @@ A 100% offline-first, cross-platform desktop toolkit & media downloader built wi
 
 ## UI Design Previews
 
-![OmniBox Home Dashboard](_mockups/OmniBox_UI_Designs/01_Home_Dashboard.png)
+![OmniBox Home Dashboard](docs/screenshots/01_Home_Dashboard.jpg)
 
 | Downloader & Preview | Visual Pipeline Builder |
 | :---: | :---: |
-| ![OmniBox Downloader](_mockups/OmniBox_UI_Designs/02_Downloader.png) | ![OmniBox Pipeline Builder](_mockups/OmniBox_UI_Designs/13_Visual_Pipeline_Builder.png) |
+| ![OmniBox Downloader](docs/screenshots/02_Downloader.jpg) | ![OmniBox Pipeline Builder](docs/screenshots/13_Visual_Pipeline_Builder.jpg) |
 
-*(Additional design sheets are under [`_mockups/OmniBox_UI_Designs/`](_mockups/OmniBox_UI_Designs/).)*
+*(Additional design sheets are under [`docs/screenshots/`](docs/screenshots/).)*
 
 ## Toolkit Overview
 
