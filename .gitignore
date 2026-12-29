@@ -26,6 +26,8 @@ latest*.yml
 *.tsbuildinfo
 typecheck-output.txt
 code.txt
+CODE.TXT
+AGENT.md
 .DS_Store
 Thumbs.db
 desktop.ini
