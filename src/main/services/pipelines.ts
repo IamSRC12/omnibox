@@ -620,7 +620,7 @@ async function executeNode(
   if (op === 'image_resize') {
     const width = Number(params.width ?? 1920) || undefined;
     const height = Number(params.height ?? 1080) || undefined;
-    const fit = (String(params.fit ?? 'inside') as keyof sharp.FitEnum) || 'inside';
+    const fit = (String(params.fit ?? 'inside') as keyof typeof sharp.fit) || 'inside';
     for (const file of inputs) {
       const ext = path.extname(file) || '.png';
       const out = uniquePath(path.join(nodeOutDir, `${path.basename(file, ext)}_resized${ext}`));

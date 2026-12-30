@@ -1337,12 +1337,15 @@ function makeWatermarkSvg(text: string, width: number, height: number, opacity: 
   return Buffer.from(svg);
 }
 
+type SharpInstance = ReturnType<typeof sharp>;
+type SharpOverlayOptions = Parameters<SharpInstance['composite']>[0][number];
+
 function encodeSharpFormat(
-  pipeline: sharp.Sharp,
+  pipeline: SharpInstance,
   format: string,
   quality: number,
   optimizePalette: boolean,
-): { pipeline: sharp.Sharp; mime: string; ext: string } {
+): { pipeline: SharpInstance; mime: string; ext: string } {
   const q = Math.max(1, Math.min(100, Math.round(quality)));
   const fmt = format.toLowerCase();
   if (fmt === 'png') {
@@ -1479,7 +1482,7 @@ async function handleImageOp(ctx: MainContext, req: ExtraImageReq): Promise<OpRe
       const canvasW = cols * tileW + (cols + 1) * gap;
       const canvasH = rows * tileH + (rows + 1) * gap;
 
-      const composites: sharp.OverlayOptions[] = [];
+      const composites: SharpOverlayOptions[] = [];
       for (let i = 0; i < req.inputPaths.length; i++) {
         const r = Math.floor(i / cols);
         const c = i % cols;
@@ -1583,7 +1586,7 @@ async function handleImageOp(ctx: MainContext, req: ExtraImageReq): Promise<OpRe
       const baseMeta = await sharp(baseBuf).metadata();
       const bw = baseMeta.width ?? 1;
       const bh = baseMeta.height ?? 1;
-      const overlays: sharp.OverlayOptions[] = [];
+      const overlays: SharpOverlayOptions[] = [];
 
       if (req.region && req.region.width > 4 && req.region.height > 4) {
         const left = Math.max(0, Math.min(bw - 1, Math.round(req.region.left)));
